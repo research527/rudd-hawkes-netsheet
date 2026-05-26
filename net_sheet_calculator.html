@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Net Sheet — Rudd &amp; Hawkes Title Insurance Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2340;
+    --gold: #c8972a;
+    --gold-light: #e8c46a;
+    --cream: #f9f6ef;
+    --cream-dark: #f0ead8;
+    --text: #1a2340;
+    --text-muted: #6b7280;
+    --border: #ddd4be;
+    --shadow: 0 4px 24px rgba(26,35,64,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header .logo-block h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  header .logo-block p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  header .tagline {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .property-card {
+    background: white;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .property-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-group label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+  }
+
+  .field-group input {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+
+  .field-group input:focus {
+    border-color: var(--gold);
+    background: white;
+  }
+
+  .prices-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .price-input-card {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .price-input-card label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .price-input-card input {
+    width: 100%;
+    border: 1px solid rgba(200,151,42,0.35);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: white;
+    background: rgba(255,255,255,0.07);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .price-input-card input:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.12);
+  }
+
+  .table-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .table-header {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    background: var(--cream-dark);
+    padding: 10px 16px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-align: right;
+  }
+
+  thead th:first-child { text-align: left; }
+
+  tbody tr {
+    border-bottom: 1px solid #f0ead8;
+    transition: background 0.1s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--cream); }
+
+  tbody td {
+    padding: 11px 16px;
+    font-size: 0.9rem;
+    text-align: right;
+    color: var(--text);
+  }
+
+  tbody td:first-child {
+    text-align: left;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  tbody td.editable-cell { padding: 6px 8px; }
+
+  .inline-input {
+    width: 100%;
+    max-width: 130px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    text-align: right;
+    color: var(--text);
+    background: transparent;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+
+  .inline-input:hover { border-color: var(--border); background: var(--cream); }
+  .inline-input:focus { border-color: var(--gold); background: white; cursor: text; }
+
+  .calc-value { color: var(--text-muted); font-style: italic; font-size: 0.85rem; }
+
+  .commission-sub { background: var(--cream); }
+  .commission-sub td:first-child {
+    padding-left: 32px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .net-row td {
+    background: var(--navy);
+    color: white !important;
+    font-weight: 600;
+    font-size: 1.0rem;
+    padding: 15px 16px;
+    border-top: 2px solid var(--gold);
+  }
+
+  .net-row td:first-child {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light) !important;
+    font-size: 1.0rem;
+  }
+
+  .notes-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .notes-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .notes-card p:last-child { margin-bottom: 0; }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-primary { background: var(--navy); color: var(--gold-light); border: 1px solid var(--navy); }
+  .btn-primary:hover { background: #263156; }
+  .btn-secondary { background: white; color: var(--navy); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--navy); }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 32px;
+    line-height: 1.7;
+  }
+
+  /* ── Scrollable table wrapper ── */
+  .table-scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── Tablet (≤ 768px) ── */
+  @media (max-width: 768px) {
+    .inline-input { max-width: 100px; }
+    thead th, tbody td { padding: 9px 10px; font-size: 0.84rem; }
+  }
+
+  /* ── Mobile (≤ 600px) ── */
+  @media (max-width: 600px) {
+    header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 20px; }
+    header .tagline { font-size: 0.7rem; }
+    header .logo-block h1 { font-size: 1.15rem; }
+
+    .container { padding: 20px 12px 48px; }
+
+    .property-grid { grid-template-columns: 1fr; gap: 12px; }
+    .property-card { padding: 16px 14px; }
+
+    .prices-row { grid-template-columns: 1fr; gap: 10px; }
+
+    /* Make table scroll horizontally rather than squash */
+    .table-card { border-radius: 8px; }
+    .table-scroll-wrap { border-radius: 0 0 8px 8px; }
+    table { min-width: 480px; }
+    thead th, tbody td { padding: 10px 10px; font-size: 0.8rem; }
+    .inline-input { max-width: 84px; font-size: 0.82rem; padding: 6px 6px; }
+
+    /* Scroll hint label */
+    .scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 6px 14px 8px;
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .actions { flex-direction: column; }
+    .actions button { width: 100%; font-size: 0.95rem; padding: 13px; }
+
+    .disclaimer { font-size: 0.68rem; }
+  }
+
+  @media (min-width: 601px) {
+    .scroll-hint { display: none; }
+  }
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: white; margin: 0; }
+    header { background: var(--navy) !important; }
+    .actions { display: none !important; }
+    .container { padding: 20px 24px; }
+    .property-card, .table-card, .notes-card { box-shadow: none; border: 1px solid #ccc; }
+    .price-input-card { background: var(--navy) !important; }
+    .price-input-card input { color: white !important; background: transparent !important; border: none !important; font-size: 1rem; font-weight: 600; }
+    .price-input-card label { color: #e8c46a !important; }
+    .inline-input { border: none !important; background: transparent !important; }
+    .net-row td { background: #1a2340 !important; color: white !important; }
+    .net-row td:first-child { color: #e8c46a !important; }
+    thead th { background: #f0ead8 !important; }
+    .commission-sub { background: #f9f6ef !important; }
+    @page { margin: 0.6in; size: letter; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <h1>Rudd &amp; Hawkes Title Insurance Agency</h1>
+    <p>Estimate of Net Proceeds</p>
+  </div>
+  <div class="tagline">
+    Underwritten by First National Title Insurance Company<br>
+    Rates effective June 6, 2022
+  </div>
+</header>
+
+<div class="container" id="calc-root">
+
+  <div class="property-card">
+    <div class="section-title">Property &amp; Seller Information</div>
+    <div class="property-grid">
+      <div class="field-group">
+        <label>Property Address</label>
+        <input type="text" id="address" placeholder="123 Main St" />
+      </div>
+      <div class="field-group">
+        <label>City, State, Zip</label>
+        <input type="text" id="city" placeholder="Salt Lake City, UT 84101" />
+      </div>
+      <div class="field-group">
+        <label>Seller Name</label>
+        <input type="text" id="seller" placeholder="Smith" />
+      </div>
+      <div class="field-group">
+        <label>Estimated Closing Date</label>
+        <input type="date" id="closingDate" />
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-bottom:14px;">Sales Price Scenarios</div>
+  <div class="prices-row">
+    <div class="price-input-card">
+      <label>Scenario 1 — Sales Price</label>
+      <input type="number" id="price1" value="530000" step="5000" />
+    </div>
+    <div class="price-input-card">
+      <label>Scenario 2 — Sales Price</label>
+      <input type="number" id="price2" value="540000" step="5000" />
+    </div>
+    <div class="price-input-card">
+      <label>Scenario 3 — Sales Price</label>
+      <input type="number" id="price3" value="550000" step="5000" />
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <div class="section-title" style="margin-bottom:0; border:none; padding:0;">Seller Closing Costs</div>
+    </div>
+    <div class="scroll-hint">← Scroll to see all scenarios →</div>
+    <div class="table-scroll-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Scenario 1</th>
+          <th>Scenario 2</th>
+          <th>Scenario 3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Owner's Title Insurance Policy <span style="color:var(--text-muted);font-size:0.78rem;">(FNTI basic rate)</span></td>
+          <td class="calc-value" id="title1">—</td>
+          <td class="calc-value" id="title2">—</td>
+          <td class="calc-value" id="title3">—</td>
+        </tr>
+        <tr>
+          <td>Title Closing Fee <span style="color:var(--text-muted);font-size:0.78rem;">(seller's share)</span></td>
+          <td class="editable-cell"><input class="inline-input" id="closing1" type="number" value="325" /></td>
+          <td class="editable-cell"><input class="inline-input" id="closing2" type="number" value="325" /></td>
+          <td class="editable-cell"><input class="inline-input" id="closing3" type="number" value="325" /></td>
+        </tr>
+        <tr style="background:var(--cream-dark);">
+          <td colspan="4" style="padding:8px 16px; font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">
+            Real Estate Commission &nbsp;&nbsp;
+            <span style="font-weight:400; text-transform:none; letter-spacing:0;">
+              Listing: <input id="listRate" type="number" step="0.1" value="2.5" style="width:52px; border:1px solid var(--border); border-radius:4px; padding:2px 5px; font-size:0.8rem; background:white; text-align:center;" />%
+              &nbsp; Buyer's: <input id="buyerRate" type="number" step="0.1" value="2.5" style="width:52px; border:1px solid var(--border); border-radius:4px; padding:2px 5px; font-size:0.8rem; background:white; text-align:center;" />%
+            </span>
+          </td>
+        </tr>
+        <tr class="commission-sub">
+          <td>&nbsp;&nbsp;&nbsp;Listing Agent Commission</td>
+          <td class="calc-value" id="listComm1">—</td>
+          <td class="calc-value" id="listComm2">—</td>
+          <td class="calc-value" id="listComm3">—</td>
+        </tr>
+        <tr class="commission-sub">
+          <td>&nbsp;&nbsp;&nbsp;Buyer's Agent Commission</td>
+          <td class="calc-value" id="buyerComm1">—</td>
+          <td class="calc-value" id="buyerComm2">—</td>
+          <td class="calc-value" id="buyerComm3">—</td>
+        </tr>
+        <tr>
+          <td>Real Estate Transaction Fee</td>
+          <td class="editable-cell"><input class="inline-input" id="txFee1" type="number" value="199" /></td>
+          <td class="editable-cell"><input class="inline-input" id="txFee2" type="number" value="199" /></td>
+          <td class="editable-cell"><input class="inline-input" id="txFee3" type="number" value="199" /></td>
+        </tr>
+        <tr>
+          <td>Property Taxes (prorated to closing) *</td>
+          <td class="editable-cell"><input class="inline-input" id="tax1" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="tax2" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="tax3" type="number" value="0" /></td>
+        </tr>
+        <tr>
+          <td>Mortgage Payoff</td>
+          <td class="editable-cell"><input class="inline-input" id="payoff1" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="payoff2" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="payoff3" type="number" value="0" /></td>
+        </tr>
+        <tr>
+          <td>Home Warranty</td>
+          <td class="editable-cell"><input class="inline-input" id="warranty1" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="warranty2" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="warranty3" type="number" value="0" /></td>
+        </tr>
+        <tr>
+          <td>Seller Paid Buyer Closing Costs</td>
+          <td class="editable-cell"><input class="inline-input" id="sellerCC1" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="sellerCC2" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="sellerCC3" type="number" value="0" /></td>
+        </tr>
+        <tr>
+          <td>Assessments (Water, Sewer &amp; Garbage) **</td>
+          <td class="editable-cell"><input class="inline-input" id="assess1" type="number" value="200" /></td>
+          <td class="editable-cell"><input class="inline-input" id="assess2" type="number" value="200" /></td>
+          <td class="editable-cell"><input class="inline-input" id="assess3" type="number" value="200" /></td>
+        </tr>
+        <tr>
+          <td>Other / Miscellaneous</td>
+          <td class="editable-cell"><input class="inline-input" id="other1" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="other2" type="number" value="0" /></td>
+          <td class="editable-cell"><input class="inline-input" id="other3" type="number" value="0" /></td>
+        </tr>
+        <tr class="net-row">
+          <td>Estimated Net Proceeds **</td>
+          <td id="net1">—</td>
+          <td id="net2">—</td>
+          <td id="net3">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div><!-- end table-scroll-wrap -->
+  </div>
+
+  <div class="notes-card">
+    <div class="section-title">Notes</div>
+    <p>* Property tax proration is based on the estimated closing date entered above. Enter your best estimate of the annual tax bill divided by 365, multiplied by days elapsed in the year through closing.</p>
+    <p>** Assessments (water, sewer &amp; garbage) are estimated. Actual amounts may vary.</p>
+    <p>*** This is an <strong>estimate only</strong>. Final figures will appear on the Closing Disclosure. Title insurance premium calculated using the FNTI Standard Coverage Owner's Policy Basic Rate (100% of schedule, rounded up to next whole dollar), effective June 6, 2022.</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn-secondary" onclick="recalculate()">Recalculate</button>
+    <button class="btn-secondary" onclick="window.print()">🖨 Print</button>
+    <button class="btn-primary" onclick="exportPDF()">⬇ Export PDF</button>
+  </div>
+
+  <div class="disclaimer">
+    Prepared by Rudd &amp; Hawkes Title Insurance Agency LLC &nbsp;·&nbsp; Underwritten by First National Title Insurance Company<br>
+    This estimate is provided as a courtesy and does not constitute a commitment to insure or a guarantee of final closing costs.
+  </div>
+
+</div>
+
+<script>
+function fntiPremium(amount) {
+  const rounded = Math.ceil(amount / 5000) * 5000;
+  let premium = 0;
+  if (rounded <= 10000) {
+    premium = 200;
+  } else {
+    premium = 200;
+    const tiers = [
+      { max: 50000,    rate: 27.50 },
+      { max: 100000,   rate: 25.50 },
+      { max: 200000,   rate: 23.00 },
+      { max: 500000,   rate: 18.50 },
+      { max: 2000000,  rate: 9.50  },
+      { max: 5000000,  rate: 8.00  },
+      { max: 10000000, rate: 7.00  },
+      { max: Infinity, rate: 5.50  },
+    ];
+    let prev = 10000;
+    for (const tier of tiers) {
+      if (rounded <= prev) break;
+      const chunkTop = Math.min(rounded, tier.max);
+      const increments = (chunkTop - prev) / 5000;
+      premium += increments * tier.rate;
+      prev = tier.max;
+      if (rounded <= tier.max) break;
+    }
+  }
+  return Math.ceil(premium);
+}
+
+function fmt(n) {
+  if (isNaN(n)) return '—';
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+
+function val(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function getValues() {
+  return {
+    address:     document.getElementById('address').value,
+    city:        document.getElementById('city').value,
+    seller:      document.getElementById('seller').value,
+    closingDate: document.getElementById('closingDate').value,
+    prices:      [val('price1'), val('price2'), val('price3')],
+    listRate:    val('listRate') / 100,
+    buyerRate:   val('buyerRate') / 100,
+    closing:     [val('closing1'), val('closing2'), val('closing3')],
+    txFee:       [val('txFee1'),   val('txFee2'),   val('txFee3')],
+    tax:         [val('tax1'),     val('tax2'),     val('tax3')],
+    payoff:      [val('payoff1'),  val('payoff2'),  val('payoff3')],
+    warranty:    [val('warranty1'),val('warranty2'),val('warranty3')],
+    sellerCC:    [val('sellerCC1'),val('sellerCC2'),val('sellerCC3')],
+    assess:      [val('assess1'),  val('assess2'),  val('assess3')],
+    other:       [val('other1'),   val('other2'),   val('other3')],
+  };
+}
+
+function recalculate() {
+  const d = getValues();
+  for (let i = 0; i < 3; i++) {
+    const p = d.prices[i];
+    const title = fntiPremium(p);
+    const lc = p * d.listRate;
+    const bc = p * d.buyerRate;
+    const totalCosts = title + d.closing[i] + lc + bc + d.txFee[i] + d.tax[i] + d.payoff[i] + d.warranty[i] + d.sellerCC[i] + d.assess[i] + d.other[i];
+    const net = p - totalCosts;
+    const j = i + 1;
+    document.getElementById('title'    + j).textContent = fmt(title);
+    document.getElementById('listComm' + j).textContent = fmt(lc);
+    document.getElementById('buyerComm'+ j).textContent = fmt(bc);
+    document.getElementById('net'      + j).textContent = fmt(net);
+  }
+}
+
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', recalculate));
+document.getElementById('closingDate').value = new Date().toISOString().split('T')[0];
+recalculate();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function exportPDF() {
+  const btn = document.querySelector('.btn-primary');
+  btn.textContent = 'Generating…';
+  btn.disabled = true;
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const d = getValues();
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'letter' });
+
+    const W = 612, margin = 48;
+    const col1 = margin, colW = (W - margin * 2 - 16) * 0.48;
+    const col2 = margin + colW + 8, col3 = col2 + colW + 8;
+    const numW = (W - margin * 2) * 0.175;
+    const labelW = W - margin * 2 - numW * 3;
+
+    let y = 0;
+
+    // ── Header bar (compact) ────────────────────────────────────
+    pdf.setFillColor(26, 35, 64);
+    pdf.rect(0, 0, W, 48, 'F');
+    pdf.setFont('times', 'bold');
+    pdf.setFontSize(13);
+    pdf.setTextColor(232, 196, 106);
+    pdf.text('Rudd & Hawkes Title Insurance Agency', margin, 20);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(7);
+    pdf.setTextColor(160, 170, 190);
+    pdf.text('ESTIMATE OF NET PROCEEDS', margin, 31);
+    pdf.setTextColor(110, 120, 140);
+    pdf.text('Underwritten by First National Title Insurance Company  ·  Rates effective June 6, 2022', margin, 42);
+    y = 56;
+
+    // ── Property info block (compact, single row) ───────────────
+    pdf.setFillColor(255, 255, 255);
+    pdf.roundedRect(margin, y, W - margin * 2, 38, 3, 3, 'F');
+    pdf.setDrawColor(221, 212, 190);
+    pdf.roundedRect(margin, y, W - margin * 2, 38, 3, 3, 'S');
+
+    // Four columns: address | city | seller | closing date
+    const propCols = [margin+8, margin + (W-margin*2)*0.30, margin + (W-margin*2)*0.55, margin + (W-margin*2)*0.76];
+    const propLabels = ['PROPERTY ADDRESS', 'CITY / STATE / ZIP', 'SELLER', 'EST. CLOSING DATE'];
+    const propVals   = [d.address||'—', d.city||'—', d.seller||'—', d.closingDate||'—'];
+    propLabels.forEach((lbl, i) => {
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(6.5);
+      pdf.setTextColor(107, 114, 128);
+      pdf.text(lbl, propCols[i], y + 11);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(26, 35, 64);
+      pdf.text(propVals[i], propCols[i], y + 23);
+    });
+    y += 46;
+
+    // ── Sales price scenario cards (compact) ────────────────────
+    const cardW = (W - margin * 2 - 16) / 3;
+    ['Scenario 1', 'Scenario 2', 'Scenario 3'].forEach((label, i) => {
+      const cx = margin + i * (cardW + 8);
+      pdf.setFillColor(26, 35, 64);
+      pdf.roundedRect(cx, y, cardW, 32, 3, 3, 'F');
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(6.5);
+      pdf.setTextColor(232, 196, 106);
+      pdf.text(label.toUpperCase() + ' — SALES PRICE', cx + 8, y + 11);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(11);
+      pdf.setTextColor(255, 255, 255);
+      pdf.text('$' + d.prices[i].toLocaleString('en-US'), cx + 8, y + 25);
+    });
+    y += 40;
+
+    // ── Table ────────────────────────────────────────────────────
+    pdf.setFillColor(255, 255, 255);
+    const tableStartY = y;
+
+    // Table header
+    pdf.setFillColor(240, 234, 216);
+    pdf.rect(margin, y, W - margin * 2, 18, 'F');
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(7.5);
+    pdf.setTextColor(107, 114, 128);
+    const numX = [W - margin - numW * 3, W - margin - numW * 2, W - margin - numW];
+    pdf.text('ITEM', margin + 10, y + 12);
+    ['SCENARIO 1', 'SCENARIO 2', 'SCENARIO 3'].forEach((t, i) => {
+      pdf.text(t, numX[i] + numW / 2, y + 12, { align: 'center' });
+    });
+    y += 18;
+
+    // Row helper
+    const prices = d.prices;
+    const titles = prices.map(p => fntiPremium(p));
+    const listComms = prices.map(p => p * d.listRate);
+    const buyerComms = prices.map(p => p * d.buyerRate);
+
+    function tableRow(label, vals, opts = {}) {
+      const rowH = opts.subRow ? 15 : 18;
+      const bg = opts.bg || (opts.subRow ? [249, 246, 239] : [255, 255, 255]);
+      pdf.setFillColor(...bg);
+      pdf.rect(margin, y, W - margin * 2, rowH, 'F');
+      pdf.setDrawColor(240, 234, 216);
+      pdf.line(margin, y + rowH, W - margin, y + rowH);
+
+      pdf.setFont('helvetica', opts.subRow ? 'italic' : 'normal');
+      pdf.setFontSize(opts.subRow ? 8 : 9);
+      pdf.setTextColor(opts.subRow ? 107 : 26, opts.subRow ? 114 : 35, opts.subRow ? 128 : 64);
+      const lx = opts.subRow ? margin + 22 : margin + 10;
+      pdf.text(label, lx, y + rowH - 6);
+
+      vals.forEach((v, i) => {
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(9);
+        pdf.setTextColor(opts.subRow ? 107 : 26, opts.subRow ? 114 : 35, opts.subRow ? 128 : 64);
+        pdf.text(fmt(v), numX[i] + numW - 4, y + rowH - 6, { align: 'right' });
+      });
+      y += rowH;
+    }
+
+    function commissionHeader() {
+      pdf.setFillColor(240, 234, 216);
+      pdf.rect(margin, y, W - margin * 2, 15, 'F');
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(107, 114, 128);
+      const lr = (d.listRate * 100).toFixed(1);
+      const br = (d.buyerRate * 100).toFixed(1);
+      pdf.text(`REAL ESTATE COMMISSION  ·  Listing: ${lr}%   Buyer's: ${br}%`, margin + 10, y + 10);
+      y += 15;
+    }
+
+    function netRow() {
+      pdf.setFillColor(26, 35, 64);
+      pdf.rect(margin, y, W - margin * 2, 22, 'F');
+      // gold top border
+      pdf.setDrawColor(200, 151, 42);
+      pdf.setLineWidth(1.5);
+      pdf.line(margin, y, W - margin, y);
+      pdf.setLineWidth(0.5);
+      pdf.setFont('times', 'bold');
+      pdf.setFontSize(9.5);
+      pdf.setTextColor(232, 196, 106);
+      pdf.text('Estimated Net Proceeds **', margin + 10, y + 15);
+
+      const totals = prices.map((p, i) =>
+        p - titles[i] - d.closing[i] - listComms[i] - buyerComms[i]
+          - d.txFee[i] - d.tax[i] - d.payoff[i] - d.warranty[i]
+          - d.sellerCC[i] - d.assess[i] - d.other[i]
+      );
+      totals.forEach((net, i) => {
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(9.5);
+        pdf.setTextColor(255, 255, 255);
+        pdf.text(fmt(net), numX[i] + numW - 4, y + 15, { align: 'right' });
+      });
+      y += 22;
+    }
+
+    tableRow('Owner\'s Title Insurance Policy (FNTI basic rate)', titles);
+    tableRow('Title Closing Fee (seller\'s share)', d.closing);
+    commissionHeader();
+    tableRow('Listing Agent Commission', listComms, { subRow: true });
+    tableRow('Buyer\'s Agent Commission', buyerComms, { subRow: true });
+    tableRow('Real Estate Transaction Fee', d.txFee);
+    tableRow('Property Taxes (prorated to closing) *', d.tax);
+    tableRow('Mortgage Payoff', d.payoff);
+    tableRow('Home Warranty', d.warranty);
+    tableRow('Seller Paid Buyer Closing Costs', d.sellerCC);
+    tableRow('Assessments (Water, Sewer & Garbage) **', d.assess);
+    tableRow('Other / Miscellaneous', d.other);
+    netRow();
+
+    // Table border
+    pdf.setDrawColor(221, 212, 190);
+    pdf.setLineWidth(0.5);
+    pdf.rect(margin, tableStartY, W - margin * 2, y - tableStartY, 'S');
+    y += 10;
+
+    // ── Notes ────────────────────────────────────────────────────
+    pdf.setFillColor(255, 255, 255);
+    pdf.roundedRect(margin, y, W - margin * 2, 56, 3, 3, 'F');
+    pdf.setDrawColor(221, 212, 190);
+    pdf.roundedRect(margin, y, W - margin * 2, 56, 3, 3, 'S');
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(7.5);
+    pdf.setTextColor(26, 35, 64);
+    pdf.text('NOTES', margin + 10, y + 11);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(7);
+    pdf.setTextColor(107, 114, 128);
+    const notes = [
+      '* Property tax proration: annual tax bill ÷ 365 × days elapsed through closing date.',
+      '** Assessments (water, sewer & garbage) are estimated. Actual amounts may vary.',
+      '*** Estimate only. Final figures on Closing Disclosure. Title premium per FNTI Basic Rate Schedule, eff. June 6, 2022.',
+    ];
+    notes.forEach((n, i) => pdf.text(n, margin + 10, y + 22 + i * 12));
+    y += 64;
+
+    // ── Footer ───────────────────────────────────────────────────
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(7);
+    pdf.setTextColor(160, 170, 190);
+    pdf.text('Prepared by Rudd & Hawkes Title Insurance Agency LLC  ·  Underwritten by First National Title Insurance Company', W / 2, y + 6, { align: 'center' });
+    pdf.text('This estimate is provided as a courtesy and does not constitute a commitment to insure or a guarantee of final closing costs.', W / 2, y + 16, { align: 'center' });
+
+    // ── Save ─────────────────────────────────────────────────────
+    const addr = d.address || 'Net-Sheet';
+    const slr  = d.seller  || '';
+    const filename = [addr, slr].filter(Boolean).join(' - ')
+      .replace(/[^a-zA-Z0-9 .\-]/g, '').trim() + '.pdf';
+    pdf.save(filename);
+
+  } catch(e) {
+    alert('PDF export failed. Try Print → Save as PDF instead.');
+    console.error(e);
+  } finally {
+    const btn = document.querySelector('.btn-primary');
+    btn.textContent = '⬇ Export PDF';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
